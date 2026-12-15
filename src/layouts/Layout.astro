@@ -1,21 +1,154 @@
+---
+import '../styles/global.css';
+import DevBanner from '../components/DevBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { business } from '../content/business';
+import { BRAND, THEME_COLOR } from '../styles/brand';
+import { withBase } from '../lib/url';
+
+interface Props {
+	title?: string;
+	/** Spanish page title, used when the site is switched to Español */
+	titleEs?: string;
+	description: string;
+	/** Where the header's quote button points: the form on this page, or the contact page's */
+	quoteHref?: string;
+}
+
+const { title, titleEs, description, quoteHref = withBase('/contact#free-quote') } = Astro.props;
+
+const siteName = business.name;
+const pageTitle = title ? `${title} | ${siteName}` : `${siteName} | Stucco, Masonry & Concrete in Rio Rancho, NM`;
+const pageTitleEs = titleEs ? `${titleEs} | ${siteName}` : `${siteName} | Estuco, mampostería y concreto en Rio Rancho, NM`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Only confirmed facts go in; unconfirmed ones are null and left out
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'GeneralContractor',
+	name: business.name,
+	...(business.legalName && { legalName: business.legalName }),
+	url: new URL(withBase('/'), Astro.site).href,
+	...(business.phone && { telephone: `+1${business.phone}` }),
+	...(business.email && { email: business.email }),
+	address: { '@type': 'PostalAddress', addressLocality: business.city, addressRegion: business.region, addressCountry: 'US' },
+	areaServed: business.serviceAreas.map((name) => ({ '@type': 'City', name })),
+};
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-lang="en" data-brand={BRAND}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>RG Construction</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				root.classList.add('js');
+				let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				try {
+					const savedTheme = localStorage.getItem('rg_construction:theme');
+					if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+					// Language before the first paint, so Spanish pages never flash English
+					const savedLang = localStorage.getItem('rg_construction:lang');
+					if (savedLang === 'es' || savedLang === 'en') {
+						root.dataset.lang = savedLang;
+						root.lang = savedLang;
+					}
+				} catch {}
+				root.dataset.theme = theme;
+				// Mantine's own attribute, so islands match before React hydrates them
+				root.setAttribute('data-mantine-color-scheme', theme);
+			})();
+		</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- Loaded without blocking the first paint: text shows in the system font, then swaps to Inter -->
+		<link
+			rel="preload"
+			as="style"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			onload="this.onload=null;this.rel='stylesheet'"
+		/>
+		<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+		<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+		<meta name="theme-color" content={THEME_COLOR[BRAND]} />
+		<meta name="title-en" content={pageTitle} />
+		<meta name="title-es" content={pageTitleEs} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:locale:alternate" content="es_US" />
+		<meta name="twitter:card" content="summary" />
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
 	<body>
-		<slot />
+		<a class="skip-link" href="#main">
+			<span class="lang-en">Skip to content</span><span class="lang-es">Ir al contenido</span>
+		</a>
+		{import.meta.env.DEV && <DevBanner />}
+		<Header quoteHref={quoteHref} />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer quoteHref={quoteHref} />
+		<script>
+			// Tab title follows the site language
+			const syncTitle = () => {
+				const lang = document.documentElement.dataset.lang === 'es' ? 'es' : 'en';
+				const title = document.querySelector<HTMLMetaElement>(`meta[name="title-${lang}"]`)?.content;
+				if (title) document.title = title;
+			};
+
+			syncTitle();
+			new MutationObserver(syncTitle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+
+			// Fade-up on scroll for elements marked `.reveal`
+			const revealed = document.querySelectorAll<HTMLElement>('.reveal');
+			if ('IntersectionObserver' in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (!entry.isIntersecting) return;
+							entry.target.classList.add('is-visible');
+							observer.unobserve(entry.target);
+						});
+					},
+					{ rootMargin: '0px 0px -10% 0px' },
+				);
+				revealed.forEach((element) => observer.observe(element));
+			} else {
+				revealed.forEach((element) => element.classList.add('is-visible'));
+			}
+		</script>
 	</body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
+	.skip-link {
+		position: absolute;
+		top: -100px;
+		left: 16px;
+		z-index: 100;
+		padding: 10px 16px;
+		border-radius: var(--radius);
+		background: var(--color-button);
+		color: var(--color-on-button);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.skip-link:focus {
+		top: 12px;
 	}
 </style>

@@ -1,0 +1,158 @@
+/* Styles for the React islands' own markup (Mantine components style themselves) */
+
+.gallery-filters {
+	margin-bottom: 28px;
+}
+
+.gallery-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.gallery-tile {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	box-shadow: var(--shadow-card);
+}
+
+.gallery-tile img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gallery-tile:hover img {
+	transform: scale(1.04);
+}
+
+.gallery-caption {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 12px 14px 14px;
+	color: var(--color-text);
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.gallery-tag {
+	color: var(--color-accent);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.gallery-empty {
+	margin: 0;
+	padding: 40px 16px;
+	border: 1px dashed var(--color-border);
+	border-radius: var(--radius-lg);
+	color: var(--color-text-muted);
+	text-align: center;
+}
+
+.lightbox {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+}
+
+.lightbox img {
+	width: 100%;
+	max-height: 70vh;
+	object-fit: contain;
+	border-radius: var(--radius);
+	background: var(--color-bg-alt);
+}
+
+.lightbox figcaption {
+	color: var(--color-text-muted);
+	text-align: center;
+}
+
+.quote-success {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 24px 8px;
+	text-align: center;
+}
+
+.quote-success h3 {
+	margin: 8px 0 0;
+	font-size: 1.25rem;
+}
+
+.quote-success p {
+	margin: 0 0 12px;
+	color: var(--color-text-muted);
+}
+
+.quote-success-icon {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 999px;
+	background: var(--color-accent-soft);
+	color: var(--color-accent);
+}
+
+.faq .mantine-Accordion-item {
+	border-color: var(--color-border);
+	background: var(--color-surface);
+}
+
+.faq .mantine-Accordion-control {
+	font-weight: 600;
+}
+
+.faq .mantine-Accordion-content {
+	color: var(--color-text-muted);
+	line-height: 1.6;
+}
+
+@media (min-width: 36em) {
+	.gallery-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 62em) {
+	.gallery-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gallery-tile img {
+		transition: none;
+	}
+
+	.gallery-tile:hover img {
+		transform: none;
+	}
+}
+
+.quote-hint {
+	margin: 6px 0 0;
+	color: var(--color-text-muted);
+	font-size: 0.8125rem;
+}
+
+.quote-dev-note {
+	margin: 8px 0 0;
+	font-size: 0.75rem;
+	opacity: 0.8;
+}

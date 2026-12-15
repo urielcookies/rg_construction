@@ -1,0 +1,76 @@
+---
+// Hidden until there are real reviews in content/reviews.ts
+import { reviews } from '../../content/reviews';
+import T from '../T.astro';
+---
+
+{
+	reviews.length > 0 && (
+		<section class="section section-alt">
+			<div class="container">
+				<div class="section-head reveal">
+					<span class="eyebrow">
+						<T en="Reviews" es="Opiniones" />
+					</span>
+					<h2 class="section-title">
+						<T en="What our customers say" es="Lo que dicen nuestros clientes" />
+					</h2>
+				</div>
+				<div class="grid">
+					{reviews.map((review) => (
+						<figure class="review reveal">
+							<blockquote>“{review.quote}”</blockquote>
+							<figcaption>
+								<strong>{review.author}</strong>
+								<span>
+									<T {...review.role} />
+								</span>
+							</figcaption>
+						</figure>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.grid {
+		display: grid;
+		gap: 20px;
+	}
+
+	.review {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 16px;
+		margin: 0;
+		padding: 24px;
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	blockquote {
+		margin: 0;
+		font-size: 1.0625rem;
+	}
+
+	figcaption {
+		display: flex;
+		flex-direction: column;
+		color: var(--color-text-muted);
+		font-size: 0.875rem;
+	}
+
+	figcaption strong {
+		color: var(--color-text);
+	}
+
+	@media (min-width: 48em) {
+		.grid {
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		}
+	}
+</style>

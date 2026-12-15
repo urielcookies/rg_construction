@@ -1,0 +1,20 @@
+---
+import Faq from '../islands/Faq';
+import T from '../T.astro';
+---
+
+<section class="section">
+	<div class="container narrow">
+		<div class="section-head reveal">
+			<span class="eyebrow"><T en="FAQ" es="Preguntas frecuentes" /></span>
+			<h2 class="section-title"><T en="Frequently asked questions" es="Preguntas frecuentes" /></h2>
+		</div>
+		<Faq client:visible />
+	</div>
+</section>
+
+<style>
+	.narrow {
+		max-width: 800px;
+	}
+</style>

@@ -1,0 +1,222 @@
+---
+import { business, formatPhone, licenseLabel, tagline } from '../content/business';
+import { services } from '../content/services';
+import { icons } from '../lib/icons';
+import { navLinks } from '../lib/nav';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import Placeholder from './Placeholder.astro';
+import T from './T.astro';
+
+interface Props {
+	quoteHref: string;
+}
+
+const { quoteHref } = Astro.props;
+// Launching at the end of 2026, so start at 2027; from then on it follows the build date
+const year = Math.max(new Date().getFullYear(), 2027);
+const license = licenseLabel();
+---
+
+<footer class="site-footer">
+	<div class="container footer-grid">
+		<div class="footer-brand">
+			<a href={withBase('/')} class="brand">
+				<Logo />
+				<span class="visually-hidden">{business.name}</span>
+			</a>
+			<p class="tagline"><T {...tagline} /></p>
+			<p class="muted">
+				<T
+					en="Family-owned commercial and residential contractor serving Rio Rancho, Albuquerque and the surrounding area."
+					es="Empresa familiar de construcción comercial y residencial en Rio Rancho, Albuquerque y sus alrededores."
+				/>
+			</p>
+			<a href={quoteHref} class="button">
+				<T en="Get a Quote" es="Pedir cotización" />
+			</a>
+		</div>
+
+		<div>
+			<h2 class="footer-title"><T en="Services" es="Servicios" /></h2>
+			<ul class="footer-list">
+				{
+					services.map((service) => (
+						<li>
+							<a href={withBase(`/services#${service.id}`)}>
+								<T {...service.title} />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div>
+			<h2 class="footer-title"><T en="Quick links" es="Enlaces" /></h2>
+			<ul class="footer-list">
+				{
+					navLinks.map(({ path, label }) => (
+						<li>
+							<a href={withBase(path)}>
+								<T {...label} />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div>
+			<h2 class="footer-title"><T en="Contact" es="Contacto" /></h2>
+			<ul class="footer-list contact-list">
+				{
+					business.phone && (
+						<li>
+							<Icon d={icons.phone} size={16} />
+							<a href={`tel:+1${business.phone}`}>{formatPhone(business.phone)}</a>
+						</li>
+					)
+				}
+				<li>
+					<Icon d={icons.mail} size={16} />
+					{business.email ? <a href={`mailto:${business.email}`}>{business.email}</a> : <Placeholder en="email" es="correo" />}
+				</li>
+				<li>
+					<Icon d={icons.clock} size={16} />
+					{business.hours ? <T {...business.hours} /> : <Placeholder en="business hours" es="horario" />}
+				</li>
+				<li>
+					<Icon d={icons.pin} size={16} />
+					<span>{business.serviceAreas.join(', ')}, {business.region}</span>
+				</li>
+				{
+					license && (
+						<li>
+							<Icon d={icons.shield} size={16} />
+							<span class="license">
+								<T en={license.en} es={license.es} />
+								{license.numberPending && <Placeholder en="license #" es="n.º de licencia" />}
+							</span>
+						</li>
+					)
+				}
+			</ul>
+		</div>
+	</div>
+
+	<div class="container footer-bottom">
+		<span>© {year} {business.name}</span>
+		<span>{business.owner}, <T en="Owner" es="Dueño" /></span>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--color-hero);
+		color: var(--color-hero-text);
+		font-size: 0.9375rem;
+	}
+
+	.footer-grid {
+		display: grid;
+		gap: 40px;
+		padding-top: 56px;
+		padding-bottom: 40px;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		color: #fff;
+		font-weight: 800;
+		font-size: 1.125rem;
+		text-decoration: none;
+	}
+
+	.tagline {
+		margin: 16px 0 8px;
+		color: var(--color-hero-accent);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+	}
+
+	.muted {
+		margin: 0 0 20px;
+		color: var(--color-hero-muted);
+	}
+
+	.footer-title {
+		margin: 0 0 14px;
+		color: #fff;
+		font-size: 0.9375rem;
+	}
+
+	.footer-list {
+		display: grid;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer-list a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.footer-list a:hover {
+		color: #fff;
+		text-decoration: underline;
+	}
+
+	.contact-list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.contact-list :global(svg) {
+		flex-shrink: 0;
+		margin-top: 4px;
+		color: var(--color-hero-accent);
+	}
+
+	.license {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+	}
+
+	.footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 24px;
+		padding-top: 20px;
+		padding-bottom: 28px;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		color: var(--color-hero-muted);
+		font-size: 0.8125rem;
+	}
+
+	.site-footer :global(.button) {
+		min-height: 44px;
+	}
+
+	@media (min-width: 40em) {
+		.footer-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (min-width: 62em) {
+		.footer-grid {
+			grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+		}
+	}
+</style>

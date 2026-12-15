@@ -1,0 +1,81 @@
+---
+// Roofline + wordmark, after the business card. Decorative: the link around it carries the accessible name
+interface Props {
+	/** Below 460px show "RG" only, so the header buttons fit on phones */
+	compact?: boolean;
+	size?: 'md' | 'lg';
+}
+
+const { compact = false, size = 'md' } = Astro.props;
+---
+
+<span class:list={['logo', `logo-${size}`, { compact }]} aria-hidden="true">
+	<svg class="roof" viewBox="0 0 120 24" preserveAspectRatio="none" fill="none">
+		<path d="M3 22 L66 3 L117 22" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+		<path d="M28 14.5 V7 H37 V11.8" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+	</svg>
+	<span class="wordmark">
+		<span class="full">RG Construction</span>
+		<span class="short">RG</span>
+	</span>
+	<span class="rule"></span>
+</span>
+
+<style>
+	.logo {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: stretch;
+		line-height: 1;
+	}
+
+	.roof {
+		width: 100%;
+		height: 12px;
+		margin-bottom: 2px;
+		color: var(--color-logo);
+	}
+
+	.wordmark {
+		font-weight: 800;
+		font-size: 1.0625rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.rule {
+		height: 2px;
+		margin-top: 4px;
+		border-radius: 2px;
+		background: var(--color-logo);
+	}
+
+	.short {
+		display: none;
+	}
+
+	.logo-lg .roof {
+		height: 28px;
+		margin-bottom: 6px;
+	}
+
+	.logo-lg .wordmark {
+		font-size: clamp(1.75rem, 6vw, 2.5rem);
+	}
+
+	.logo-lg .rule {
+		height: 3px;
+		margin-top: 10px;
+	}
+
+	@media (max-width: 459px) {
+		.compact .full {
+			display: none;
+		}
+
+		.compact .short {
+			display: inline;
+		}
+	}
+</style>

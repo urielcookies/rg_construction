@@ -1,7 +1,34 @@
 ---
+import AboutOwner from '../components/sections/AboutOwner.astro';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import Hero from '../components/sections/Hero.astro';
+import Process from '../components/sections/Process.astro';
+import RecentProjects from '../components/sections/RecentProjects.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import ServiceArea from '../components/sections/ServiceArea.astro';
+import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import WhoWeWorkWith from '../components/sections/WhoWeWorkWith.astro';
 import Layout from '../layouts/Layout.astro';
+
+// The form is in the hero on this page, so every quote button scrolls to it
+const quoteHref = '#free-quote';
 ---
 
-<Layout>
-	<h1>RG Construction</h1>
+<Layout
+	description="Stucco, EIFS, masonry, plaster, concrete, and stone & tile in Rio Rancho and Albuquerque, NM. Commercial and residential, GB-98 licensed."
+	quoteHref={quoteHref}
+>
+	<Hero />
+	<TrustBar />
+	<WhoWeWorkWith />
+	<AboutOwner />
+	<ServicesGrid quoteHref={quoteHref} />
+	<Process />
+	<RecentProjects />
+	<Reviews />
+	<ServiceArea />
+	<FaqSection />
+	<ClosingCta quoteHref={quoteHref} />
 </Layout>

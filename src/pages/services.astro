@@ -1,0 +1,28 @@
+---
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Process from '../components/sections/Process.astro';
+import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/url';
+
+const quoteHref = withBase('/contact#free-quote');
+---
+
+<Layout
+	title="Services"
+	titleEs="Servicios"
+	description="Stucco, EIFS, masonry, plaster, concrete, and stone & tile in Rio Rancho and Albuquerque, NM. Commercial and residential, new construction and restoration."
+>
+	<PageHero
+		eyebrow={{ en: 'Services', es: 'Servicios' }}
+		title={{ en: 'What we do', es: 'Lo que hacemos' }}
+		lead={{
+			en: 'Commercial and residential. New construction, restoration and exterior systems.',
+			es: 'Comercial y residencial. Construcción nueva, restauración y sistemas exteriores.',
+		}}
+	/>
+	<ServicesGrid detailed quoteHref={quoteHref} />
+	<Process />
+	<ClosingCta quoteHref={quoteHref} />
+</Layout>

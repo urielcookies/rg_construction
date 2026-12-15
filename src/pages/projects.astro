@@ -1,0 +1,33 @@
+---
+import ProjectGallery from '../components/islands/ProjectGallery';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { galleryProjects } from '../content/projects';
+import Layout from '../layouts/Layout.astro';
+import { toGalleryItems } from '../lib/gallery';
+import { withBase } from '../lib/url';
+
+const items = await toGalleryItems(galleryProjects);
+const quoteHref = withBase('/contact#free-quote');
+---
+
+<Layout
+	title="Projects"
+	titleEs="Proyectos"
+	description="Photos of stucco, EIFS, masonry, concrete and stone work by RG Construction in Rio Rancho and Albuquerque, NM."
+>
+	<PageHero
+		eyebrow={{ en: 'Projects', es: 'Proyectos' }}
+		title={{ en: 'Our work', es: 'Nuestro trabajo' }}
+		lead={{
+			en: 'Recent jobs around Rio Rancho and Albuquerque. Filter by type of work.',
+			es: 'Trabajos recientes en Rio Rancho y Albuquerque. Filtre por tipo de trabajo.',
+		}}
+	/>
+	<section class="section">
+		<div class="container">
+			<ProjectGallery client:visible items={items} />
+		</div>
+	</section>
+	<ClosingCta quoteHref={quoteHref} />
+</Layout>

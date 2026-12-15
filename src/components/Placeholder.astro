@@ -1,0 +1,27 @@
+---
+// Deliberately loud marker for content we don't have yet, so reviewers can't mistake it for the real thing
+import T from './T.astro';
+
+interface Props {
+	en: string;
+	es: string;
+}
+
+const { en, es } = Astro.props;
+---
+
+<span class="placeholder"><T en={`Placeholder: ${en}`} es={`Pendiente: ${es}`} /></span>
+
+<style>
+	.placeholder {
+		display: inline-block;
+		padding: 2px 8px;
+		border: 1px dashed #b08900;
+		border-radius: 6px;
+		background: #fff3bf;
+		color: #5c4400;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+</style>

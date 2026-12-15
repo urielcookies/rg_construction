@@ -1,0 +1,37 @@
+---
+import AboutOwner from '../components/sections/AboutOwner.astro';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Process from '../components/sections/Process.astro';
+import ServiceArea from '../components/sections/ServiceArea.astro';
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/url';
+
+const quoteHref = withBase('/contact#free-quote');
+---
+
+<Layout
+	title="About"
+	titleEs="Nosotros"
+	description="RG Construction is a family-owned, GB-98 licensed general contractor in Rio Rancho, NM, run by Rosario Garcia. Stucco, EIFS, masonry, plaster, concrete, and stone & tile."
+>
+	<PageHero
+		eyebrow={{ en: 'About us', es: 'Nosotros' }}
+		title={{ en: 'Family-owned general contractor', es: 'Empresa familiar de construcción' }}
+		lead={{
+			en: 'Serving homeowners and general contractors in Rio Rancho, Albuquerque and the surrounding area.',
+			es: 'Trabajamos para dueños de casa y contratistas en Rio Rancho, Albuquerque y sus alrededores.',
+		}}
+	/>
+	<AboutOwner full />
+	<Process />
+	<ServiceArea />
+	<div class="spacer"></div>
+	<ClosingCta quoteHref={quoteHref} />
+</Layout>
+
+<style>
+	.spacer {
+		height: 64px;
+	}
+</style>

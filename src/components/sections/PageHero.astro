@@ -1,0 +1,62 @@
+---
+import T from '../T.astro';
+
+interface Props {
+	eyebrow: { en: string; es: string };
+	title: { en: string; es: string };
+	lead: { en: string; es: string };
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-hero">
+	<div class="container">
+		<span class="eyebrow-pill"><T {...eyebrow} /></span>
+		<h1><T {...title} /></h1>
+		<p><T {...lead} /></p>
+	</div>
+</section>
+
+<style>
+	.page-hero {
+		padding: 48px 0 56px;
+		background:
+			radial-gradient(ellipse at 85% 0%, var(--color-hero-glow), transparent 55%),
+			var(--color-hero);
+		color: var(--color-hero-fg);
+	}
+
+	.eyebrow-pill {
+		display: inline-block;
+		margin-bottom: 14px;
+		padding: 6px 12px;
+		border: 1px solid var(--color-hero-accent-border);
+		border-radius: 999px;
+		color: var(--color-hero-accent);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+	}
+
+	h1 {
+		margin: 0 0 12px;
+		max-width: 760px;
+		color: #fff;
+		font-size: clamp(2rem, 6vw, 2.75rem);
+		font-weight: 800;
+	}
+
+	p {
+		margin: 0;
+		max-width: 640px;
+		color: var(--color-hero-text);
+		font-size: 1.0625rem;
+	}
+
+	@media (min-width: 62em) {
+		.page-hero {
+			padding: 72px 0 80px;
+		}
+	}
+</style>

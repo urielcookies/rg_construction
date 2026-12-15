@@ -1,0 +1,152 @@
+---
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import QuoteForm from '../components/islands/QuoteForm';
+import FaqSection from '../components/sections/FaqSection.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import T from '../components/T.astro';
+import { business, formatPhone } from '../content/business';
+import Layout from '../layouts/Layout.astro';
+import { icons } from '../lib/icons';
+---
+
+<Layout
+	title="Contact & Quote Request"
+	titleEs="Contacto y cotización"
+	description="Request an estimate from RG Construction in Rio Rancho and Albuquerque, NM. Stucco, EIFS, masonry, plaster, concrete, and stone & tile."
+	quoteHref="#free-quote"
+>
+	<PageHero
+		eyebrow={{ en: 'Contact', es: 'Contacto' }}
+		title={{ en: 'Request an estimate', es: 'Pida una cotización' }}
+		lead={{
+			en: 'Tell us about the job. We’ll get back to you to set up a time to look at it.',
+			es: 'Cuéntenos sobre el trabajo. Le responderemos para acordar un día para revisarlo.',
+		}}
+	/>
+
+	<section class="section">
+		<div class="container contact">
+			<div class="form-card" id="free-quote">
+				<h2><T en="Project details" es="Detalles del proyecto" /></h2>
+				<QuoteForm client:visible />
+			</div>
+
+			<aside class="details">
+				<h2><T en="Other ways to reach us" es="Otras formas de contactarnos" /></h2>
+				<ul>
+					{
+						business.phone && (
+							<li>
+								<span class="icon">
+									<Icon d={icons.phone} size={20} />
+								</span>
+								<div>
+									<strong>
+										<T en="Call or text" es="Llame o mande mensaje" />
+									</strong>
+									<a href={`tel:+1${business.phone}`}>{formatPhone(business.phone)}</a>
+								</div>
+							</li>
+						)
+					}
+					<li>
+						<span class="icon"><Icon d={icons.mail} size={20} /></span>
+						<div>
+							<strong><T en="Email" es="Correo" /></strong>
+							{business.email ? <a href={`mailto:${business.email}`}>{business.email}</a> : <Placeholder en="email" es="correo" />}
+						</div>
+					</li>
+					<li>
+						<span class="icon"><Icon d={icons.pin} size={20} /></span>
+						<div>
+							<strong><T en="Service area" es="Área de servicio" /></strong>
+							<span>{business.serviceAreas.join(', ')}, {business.region} <T en="and surrounding areas" es="y alrededores" /></span>
+						</div>
+					</li>
+					<li>
+						<span class="icon"><Icon d={icons.clock} size={20} /></span>
+						<div>
+							<strong><T en="Hours" es="Horario" /></strong>
+							{business.hours ? <T {...business.hours} /> : <Placeholder en="business hours" es="horario" />}
+						</div>
+					</li>
+				</ul>
+			</aside>
+		</div>
+	</section>
+
+	<FaqSection />
+</Layout>
+
+<style>
+	.contact {
+		display: grid;
+		gap: 32px;
+		align-items: start;
+	}
+
+	.form-card {
+		padding: 24px 20px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	h2 {
+		margin: 0 0 16px;
+		font-size: 1.25rem;
+	}
+
+	.details ul {
+		display: grid;
+		gap: 20px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.details li {
+		display: flex;
+		gap: 14px;
+	}
+
+	.details li > div {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
+	}
+
+	.details a {
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.details a:hover {
+		text-decoration: underline;
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		background: var(--color-accent-soft);
+		color: var(--color-accent);
+	}
+
+	@media (min-width: 62em) {
+		.contact {
+			grid-template-columns: 1.5fr 1fr;
+			gap: 48px;
+		}
+
+		.form-card {
+			padding: 32px;
+		}
+	}
+</style>

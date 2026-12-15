@@ -1,0 +1,97 @@
+---
+import { business, formatPhone } from '../../content/business';
+import { icons } from '../../lib/icons';
+import Icon from '../Icon.astro';
+import T from '../T.astro';
+
+interface Props {
+	quoteHref: string;
+}
+
+const { quoteHref } = Astro.props;
+---
+
+<section class="closing">
+	<div class="container">
+		<div class="bar reveal">
+			<div class="text">
+				<h2><T en="Let’s talk about your project" es="Hablemos de su proyecto" /></h2>
+				<p>
+					<T
+						en="Tell us what you’re seeing. We’ll come take a look and give you a written estimate."
+						es="Cuéntenos lo que ve. Vamos a revisarlo y le damos una cotización por escrito."
+					/>
+				</p>
+			</div>
+			<div class="actions">
+				<a href={quoteHref} class="button">
+					<T en="Request a quote" es="Pedir cotización" />
+				</a>
+				{
+					business.phone && (
+						<a href={`tel:+1${business.phone}`} class="button call">
+							<Icon d={icons.phone} size={18} />
+							{formatPhone(business.phone)}
+						</a>
+					)
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.closing {
+		padding: 0 0 64px;
+	}
+
+	.bar {
+		display: grid;
+		gap: 20px;
+		padding: 32px 24px;
+		border-radius: var(--radius-lg);
+		background:
+			radial-gradient(ellipse at 100% 0%, var(--color-hero-glow), transparent 60%),
+			var(--color-hero);
+		color: var(--color-hero-fg);
+	}
+
+	h2 {
+		margin: 0 0 6px;
+		color: #fff;
+		font-size: clamp(1.375rem, 4vw, 1.75rem);
+	}
+
+	p {
+		margin: 0;
+		color: var(--color-hero-text);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.call {
+		background: transparent;
+		border-color: rgba(255, 255, 255, 0.6);
+		color: #fff;
+	}
+
+	.call:hover {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	@media (min-width: 62em) {
+		.closing {
+			padding-bottom: 88px;
+		}
+
+		.bar {
+			grid-template-columns: 1fr auto;
+			align-items: center;
+			padding: 40px 48px;
+		}
+	}
+</style>

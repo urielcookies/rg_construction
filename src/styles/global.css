@@ -1,0 +1,312 @@
+:root {
+	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--radius: 8px;
+	--radius-lg: 14px;
+	--content-width: 1120px;
+	--gutter: 16px;
+	--header-height: 64px;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--shadow-nav: 0 1px 0 var(--color-border), 0 2px 12px rgba(0, 0, 0, 0.35);
+	--shadow-card: 0 1px 0 var(--color-border), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+	--shadow-nav: 0 1px 0 var(--color-border), 0 2px 8px rgba(31, 35, 40, 0.04);
+	--shadow-card: 0 1px 2px rgba(31, 35, 40, 0.06), 0 8px 24px rgba(31, 35, 40, 0.06);
+}
+
+/* ---------- Navy & gold (business card). Brand is picked in src/styles/brand.ts ---------- */
+
+:root[data-brand='navy-gold'] {
+	/* Gold buttons with navy text, like the card */
+	--color-button: #c9a24a;
+	--color-button-hover: #b8902f;
+	--color-on-button: #0f1b33;
+	--color-hero: #0f1b33;
+	--color-hero-fg: #eef2f8;
+	--color-hero-text: #c9d1e0;
+	--color-hero-muted: #9aa6bd;
+	--color-hero-accent: #d9b968;
+	--color-hero-accent-border: rgba(217, 185, 104, 0.4);
+	--color-hero-glow: rgba(201, 162, 74, 0.26);
+	--color-hero-glow-soft: rgba(201, 162, 74, 0.12);
+	--color-logo: #c9a24a;
+}
+
+:root[data-brand='navy-gold'][data-theme='dark'] {
+	--color-bg: #0b1324;
+	--color-bg-alt: #0e1729;
+	--color-surface: #121d33;
+	--color-text: #e6e9ef;
+	--color-text-muted: #9aa6bd;
+	--color-border: #22304d;
+	--color-accent: #d9b968;
+	--color-accent-soft: rgba(217, 185, 104, 0.14);
+}
+
+:root[data-brand='navy-gold'][data-theme='light'] {
+	--color-bg: #f7f6f2;
+	--color-bg-alt: #efede6;
+	--color-surface: #ffffff;
+	--color-text: #1a2233;
+	--color-text-muted: #5b6475;
+	--color-border: #e4e1d8;
+	/* Darker gold so small text passes contrast on white and on accent-soft */
+	--color-accent: #7d5f1a;
+	--color-accent-soft: #f5eed9;
+}
+
+/* ---------- Terracotta (original) ---------- */
+
+:root[data-brand='terracotta'] {
+	/* Filled buttons use the darker shade in both modes so white text stays readable */
+	--color-button: #b4532a;
+	--color-button-hover: #9a4522;
+	--color-on-button: #ffffff;
+	--color-hero-fg: #f4eee9;
+	--color-hero-text: #d6cdc6;
+	--color-hero-muted: #b5aaa2;
+	--color-hero-accent: #f0a17d;
+	--color-hero-accent-border: rgba(240, 161, 125, 0.4);
+	--color-hero-glow: rgba(180, 83, 42, 0.45);
+	--color-hero-glow-soft: rgba(224, 122, 79, 0.18);
+	--color-logo: #e07a4f;
+}
+
+:root[data-brand='terracotta'][data-theme='dark'] {
+	--color-bg: #131416;
+	--color-bg-alt: #17181b;
+	--color-surface: #1b1d20;
+	--color-text: #e8e6e3;
+	--color-text-muted: #9aa0a6;
+	--color-border: #2a2d31;
+	--color-accent: #e07a4f;
+	--color-accent-soft: rgba(224, 122, 79, 0.14);
+	--color-hero: #1a1614;
+}
+
+:root[data-brand='terracotta'][data-theme='light'] {
+	--color-bg: #faf8f5;
+	--color-bg-alt: #f3efe9;
+	--color-surface: #ffffff;
+	--color-text: #1f2328;
+	--color-text-muted: #5f6368;
+	--color-border: #e8e4de;
+	--color-accent: #b4532a;
+	--color-accent-soft: #f6e9e2;
+	--color-hero: #2b211c;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	/* Anchor jumps (e.g. #free-quote) land below the sticky header */
+	scroll-padding-top: calc(var(--header-height) + 16px);
+	-webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+	margin: 0;
+	width: 100%;
+	min-height: 100%;
+}
+
+body {
+	font-family: var(--font-sans);
+	background: var(--color-bg);
+	color: var(--color-text);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--color-accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Light/dark switch fades instead of snapping; the class is added briefly by the header toggle */
+:root.theme-transition,
+:root.theme-transition * {
+	transition:
+		background-color 250ms ease,
+		color 250ms ease,
+		border-color 250ms ease,
+		fill 250ms ease !important;
+}
+
+/* Static (Astro) text is written in both languages; only the active one is shown */
+:root[data-lang='es'] .lang-en,
+:root:not([data-lang='es']) .lang-es {
+	display: none !important;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+.section {
+	padding: 64px 0;
+}
+
+.section-alt {
+	background: var(--color-bg-alt);
+}
+
+.section-head {
+	max-width: 680px;
+	margin: 0 auto 40px;
+	text-align: center;
+}
+
+.eyebrow {
+	display: block;
+	margin-bottom: 8px;
+	color: var(--color-accent);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.section-title {
+	margin: 0 0 12px;
+	font-size: clamp(1.625rem, 4vw, 2.25rem);
+}
+
+.section-lead {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: 1.0625rem;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 10px 22px;
+	border: 1px solid transparent;
+	border-radius: var(--radius);
+	background: var(--color-button);
+	color: var(--color-on-button);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		transform 120ms ease,
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease;
+}
+
+.button:hover {
+	background: var(--color-button-hover);
+}
+
+.button:active {
+	transform: scale(0.97);
+}
+
+.button-outline {
+	background: transparent;
+	border-color: currentColor;
+	color: var(--color-text);
+}
+
+.button-outline:hover {
+	background: var(--color-accent-soft);
+	color: var(--color-accent);
+}
+
+@media (min-width: 48em) {
+	:root {
+		--gutter: 24px;
+	}
+
+	.section {
+		padding: 88px 0;
+	}
+}
+
+/* Fade-up on scroll. Only hidden once JS is confirmed running, so content never stays invisible */
+:root.js .reveal {
+	opacity: 0;
+	transform: translateY(16px);
+	transition:
+		opacity 500ms ease-out,
+		transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root.js .reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	:root.theme-transition,
+	:root.theme-transition * {
+		transition: none !important;
+	}
+
+	:root.js .reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.button:active {
+		transform: none;
+	}
+}

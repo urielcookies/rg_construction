@@ -1,0 +1,166 @@
+---
+import { services } from '../../content/services';
+import { icons } from '../../lib/icons';
+import { withBase } from '../../lib/url';
+import Icon from '../Icon.astro';
+import T from '../T.astro';
+
+interface Props {
+	/** The Services page shows each service's details and anchors; the home page links there */
+	detailed?: boolean;
+	quoteHref: string;
+}
+
+const { detailed = false, quoteHref } = Astro.props;
+---
+
+<section class="section">
+	<div class="container">
+		<div class="section-head reveal">
+			<span class="eyebrow"><T en="Our services" es="Nuestros servicios" /></span>
+			<h2 class="section-title"><T en="Stucco, masonry, concrete and more" es="Estuco, mampostería, concreto y más" /></h2>
+			<p class="section-lead">
+				<T
+					en="Not sure what you need? Start with an inspection. We’ll tell you whether a repair will do or the wall needs more."
+					es="¿No sabe qué necesita? Empiece con una revisión. Le decimos si basta con una reparación o si la pared necesita más."
+				/>
+			</p>
+		</div>
+
+		<div class="grid">
+			{
+				services.map((service) => (
+					<article class="card reveal" id={detailed ? service.id : undefined}>
+						<span class="icon">
+							<Icon d={service.icon} size={24} />
+						</span>
+						<h3>
+							<T {...service.title} />
+						</h3>
+						<p>
+							<T {...service.summary} />
+						</p>
+						{detailed && (
+							<p class="details">
+								<T {...service.details} />
+							</p>
+						)}
+						{!detailed && (
+							<a href={withBase(`/services#${service.id}`)} class="card-link">
+								<T en="Learn more" es="Más información" />
+								<span class="visually-hidden">
+									: <T {...service.title} />
+								</span>
+								<Icon d={icons.arrowRight} size={16} />
+							</a>
+						)}
+					</article>
+				))
+			}
+		</div>
+
+		<div class="cta reveal">
+			<a href={quoteHref} class="button">
+				<T en="Request an estimate" es="Pida una cotización" />
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		gap: 16px;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		padding: 24px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		transition:
+			border-color 200ms ease,
+			box-shadow 200ms ease,
+			transform 200ms ease;
+		scroll-margin-top: calc(var(--header-height) + 24px);
+	}
+
+	.card:hover {
+		border-color: var(--color-accent);
+		box-shadow: var(--shadow-card);
+	}
+
+	.card:target {
+		border-color: var(--color-accent);
+		box-shadow: 0 0 0 3px var(--color-accent-soft);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		margin-bottom: 14px;
+		border-radius: 12px;
+		background: var(--color-accent-soft);
+		color: var(--color-accent);
+	}
+
+	h3 {
+		margin: 0 0 8px;
+		font-size: 1.125rem;
+	}
+
+	p {
+		margin: 0;
+		color: var(--color-text-muted);
+	}
+
+	.details {
+		margin-top: 12px;
+		padding-top: 12px;
+		border-top: 1px solid var(--color-border);
+		font-size: 0.9375rem;
+	}
+
+	.card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: auto;
+		padding-top: 14px;
+		font-weight: 600;
+		font-size: 0.9375rem;
+		text-decoration: none;
+	}
+
+	.card-link:hover {
+		text-decoration: underline;
+	}
+
+	.cta {
+		display: flex;
+		justify-content: center;
+		margin-top: 36px;
+	}
+
+	@media (min-width: 36em) {
+		.grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (min-width: 62em) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+		}
+
+		/* A lone card on the last row spans it instead of leaving two empty cells */
+		.card:last-child:nth-child(3n + 1) {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

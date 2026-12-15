@@ -1,0 +1,77 @@
+---
+import { business } from '../../content/business';
+import { icons } from '../../lib/icons';
+import Icon from '../Icon.astro';
+import T from '../T.astro';
+---
+
+<section class="section section-alt">
+	<div class="container area">
+		<div class="reveal">
+			<span class="eyebrow"><T en="Service area" es="Área de servicio" /></span>
+			<h2 class="section-title"><T en="Stucco contractor in Rio Rancho & Albuquerque" es="Contratista de estuco en Rio Rancho y Albuquerque" /></h2>
+			<p class="section-lead">
+				<T
+					en="Based in Rio Rancho and working across the Albuquerque metro area. Not sure we cover your location? Just ask."
+					es="Estamos en Rio Rancho y trabajamos en toda el área metropolitana de Albuquerque. ¿No sabe si llegamos a su zona? Pregúntenos."
+				/>
+			</p>
+		</div>
+		<ul class="cities reveal">
+			{
+				business.serviceAreas.map((city) => (
+					<li>
+						<Icon d={icons.pin} size={18} />
+						{city}, {business.region}
+					</li>
+				))
+			}
+			<li class="more">
+				<Icon d={icons.pin} size={18} />
+				<T en="And surrounding areas" es="Y sus alrededores" />
+			</li>
+		</ul>
+	</div>
+</section>
+
+<style>
+	.area {
+		display: grid;
+		gap: 28px;
+		align-items: center;
+	}
+
+	.cities {
+		display: grid;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cities li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 14px 18px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		font-weight: 600;
+	}
+
+	.cities :global(svg) {
+		color: var(--color-accent);
+	}
+
+	.more {
+		color: var(--color-text-muted);
+	}
+
+	@media (min-width: 62em) {
+		.area {
+			grid-template-columns: 1.2fr 1fr;
+			gap: 64px;
+		}
+	}
+</style>

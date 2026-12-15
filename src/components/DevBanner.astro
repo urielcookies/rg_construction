@@ -1,0 +1,32 @@
+---
+// Shown in `npm run dev` only: a reminder of which facts are still placeholders
+import { missingFacts } from '../content/business';
+import { projects } from '../content/projects';
+import { heroPhoto, ownerPhoto } from '../content/photos';
+
+const missing = [
+	...missingFacts(),
+	...(projects.length === 0 ? ['project photos (gallery shows placeholders)'] : []),
+	...(heroPhoto ? [] : ['hero photo']),
+	...(ownerPhoto ? [] : ['owner/crew photo']),
+	...(import.meta.env.PUBLIC_QUOTE_API_URL ? [] : ['PUBLIC_QUOTE_API_URL']),
+];
+---
+
+{
+	missing.length > 0 && (
+		<div class="dev-banner" role="note">
+			<strong>Dev only — still missing:</strong> {missing.join(', ')}
+		</div>
+	)
+}
+
+<style>
+	.dev-banner {
+		padding: 6px var(--gutter);
+		background: #fff3bf;
+		color: #5c4400;
+		font-size: 0.75rem;
+		line-height: 1.4;
+	}
+</style>

@@ -1,0 +1,66 @@
+---
+// A photo, or until one is supplied, a loud yellow placeholder that says which photo belongs here
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import T from './T.astro';
+
+interface Props {
+	photo: ImageMetadata | null;
+	alt: string;
+	/** What the missing photo should show, e.g. "crew at a job site" */
+	want: { en: string; es: string };
+	/** CSS aspect-ratio, e.g. '16 / 10' */
+	ratio?: string;
+	sizes?: string;
+}
+
+const { photo, alt, want, ratio = '16 / 10', sizes = '(min-width: 62em) 360px, 100vw' } = Astro.props;
+---
+
+{
+	photo ? (
+		<Image src={photo} alt={alt} widths={[400, 800]} sizes={sizes} class="photo-slot" style={`aspect-ratio: ${ratio}`} />
+	) : (
+		<div class="photo-slot photo-missing" style={`aspect-ratio: ${ratio}`} role="img" aria-label={`Placeholder: ${want.en}`}>
+			<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+				<circle cx="12" cy="13" r="4" />
+			</svg>
+			<strong>
+				<T en="Photo placeholder" es="Foto pendiente" />
+			</strong>
+			<span>
+				<T {...want} />
+			</span>
+		</div>
+	)
+}
+
+<style>
+	.photo-slot {
+		display: block;
+		width: 100%;
+		object-fit: cover;
+	}
+
+	.photo-missing {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		padding: 16px;
+		border: 2px dashed #b08900;
+		background: #fff3bf;
+		color: #5c4400;
+		text-align: center;
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+
+	.photo-missing strong {
+		font-size: 0.8125rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+</style>

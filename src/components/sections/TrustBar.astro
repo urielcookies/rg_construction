@@ -1,0 +1,90 @@
+---
+// Facts only. Numbers (years, licence) appear automatically once they're confirmed in business.ts
+import { business, experienceLabel, licenseLabel } from '../../content/business';
+import { icons } from '../../lib/icons';
+import Icon from '../Icon.astro';
+import Placeholder from '../Placeholder.astro';
+import T from '../T.astro';
+
+const license = licenseLabel();
+const experience = experienceLabel();
+
+const items = [
+	experience !== null && { icon: icons.clock, ...experience },
+	license !== null && { icon: icons.shield, ...license },
+	{ icon: icons.users, en: 'Family-owned', es: 'Empresa familiar' },
+	{ icon: icons.building, en: 'Commercial & residential', es: 'Comercial y residencial' },
+	{ icon: icons.file, en: 'Written estimates', es: 'Cotizaciones por escrito' },
+	{ icon: icons.pin, en: business.serviceAreas.join(' & '), es: business.serviceAreas.join(' y ') },
+].filter((item) => item !== false);
+---
+
+<div class="trust">
+	<ul class="container trust-list">
+		{
+			items.map((item) => (
+				<li>
+					<Icon d={item.icon} size={20} />
+					<span class="label">
+						<T en={item.en} es={item.es} />
+						{'numberPending' in item && item.numberPending && <Placeholder en="license #" es="n.º de licencia" />}
+					</span>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	.trust {
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.trust-list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 14px 16px;
+		margin: 0 auto;
+		padding-top: 20px;
+		padding-bottom: 20px;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.label {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+	}
+
+	li :global(svg) {
+		flex-shrink: 0;
+		color: var(--color-accent);
+	}
+
+	/* Three evenly spaced columns; items left-aligned so each column's icons line up */
+	@media (min-width: 48em) {
+		.trust-list {
+			grid-template-columns: repeat(3, minmax(0, max-content));
+			justify-content: space-evenly;
+			gap: 18px 32px;
+			padding-top: 24px;
+			padding-bottom: 24px;
+		}
+	}
+
+	@media (min-width: 62em) {
+		.label {
+			flex-wrap: nowrap;
+		}
+	}
+</style>

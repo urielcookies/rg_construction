@@ -1,0 +1,11 @@
+---
+// Bilingual static text: both languages are in the HTML, CSS shows the active one (see global.css)
+interface Props {
+	en: string;
+	es: string;
+}
+
+const { en, es } = Astro.props;
+---
+
+<span class="lang-en">{en}</span><span class="lang-es">{es}</span>

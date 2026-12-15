@@ -1,0 +1,486 @@
+---
+import { business, formatPhone, tagline } from '../content/business';
+import { icons } from '../lib/icons';
+import { navLinks } from '../lib/nav';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import T from './T.astro';
+
+interface Props {
+	quoteHref: string;
+}
+
+const { quoteHref } = Astro.props;
+
+const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
+const currentPath = normalize(Astro.url.pathname);
+const links = navLinks.map((link) => ({ ...link, href: withBase(link.path), isActive: normalize(withBase(link.path)) === currentPath }));
+---
+
+<header class="site-header">
+	<div class="topbar">
+		<div class="container topbar-inner">
+			<span class="topbar-tagline"><T {...tagline} /></span>
+			<div class="topbar-contacts">
+				{
+					business.email && (
+						<a href={`mailto:${business.email}`}>
+							<Icon d={icons.mail} size={14} />
+							{business.email}
+						</a>
+					)
+				}
+				{
+					business.phone && (
+						<a href={`tel:+1${business.phone}`}>
+							<Icon d={icons.phone} size={14} />
+							{formatPhone(business.phone)}
+						</a>
+					)
+				}
+				<span class="topbar-area">
+					<Icon d={icons.pin} size={14} />
+					{business.serviceAreas.join(' • ')}
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<nav class="navbar" aria-label="Main">
+		<div class="container nav-inner">
+			<a href={withBase('/')} class="brand">
+				<Logo compact />
+				<span class="visually-hidden">{business.name} — <T en="Home" es="Inicio" /></span>
+			</a>
+
+			<ul class="links">
+				{
+					links.map(({ href, label, isActive }) => (
+						<li>
+							<a href={href} class:list={['link', { active: isActive }]} aria-current={isActive ? 'page' : undefined}>
+								<T {...label} />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="actions">
+				<!-- Shows the language you can switch TO -->
+				<button type="button" class="icon-button lang-button" data-toggle-language>
+					<Icon d={icons.globe} size={18} />
+					<span class="lang-en" lang="es">ES</span>
+					<span class="lang-es" lang="en">EN</span>
+					<span class="visually-hidden"><T en="Cambiar a español" es="Switch to English" /></span>
+				</button>
+				<button type="button" class="icon-button theme-button desktop-only" data-toggle-theme>
+					<span class="icon-sun"><Icon d={icons.sun} size={18} /></span>
+					<span class="icon-moon"><Icon d={icons.moon} size={18} /></span>
+					<span class="visually-hidden"><T en="Toggle dark mode" es="Cambiar modo oscuro" /></span>
+				</button>
+				{
+					business.phone && (
+						<a href={`tel:+1${business.phone}`} class="icon-button mobile-only">
+							<Icon d={icons.phone} size={18} />
+							<span class="visually-hidden">
+								<T en="Call" es="Llamar" /> {formatPhone(business.phone)}
+							</span>
+						</a>
+					)
+				}
+				<a href={quoteHref} class="button quote-button">
+					<T en="Get a Quote" es="Cotización" />
+				</a>
+				<button type="button" class="icon-button menu-button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu">
+					<span class="icon-open"><Icon d={icons.menu} size={20} /></span>
+					<span class="icon-close"><Icon d={icons.close} size={20} /></span>
+					<span class="visually-hidden"><T en="Menu" es="Menú" /></span>
+				</button>
+			</div>
+		</div>
+
+		<div class="mobile-menu" id="mobile-menu" hidden>
+			<ul class="container mobile-links">
+				{
+					links.map(({ href, label, isActive }) => (
+						<li>
+							<a href={href} class:list={['mobile-link', { active: isActive }]} aria-current={isActive ? 'page' : undefined}>
+								<T {...label} />
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<button type="button" class="mobile-link mobile-theme" data-toggle-theme>
+						<span class="when-light"><Icon d={icons.moon} size={18} /><T en="Dark mode" es="Modo oscuro" /></span>
+						<span class="when-dark"><Icon d={icons.sun} size={18} /><T en="Light mode" es="Modo claro" /></span>
+					</button>
+				</li>
+			</ul>
+		</div>
+	</nav>
+</header>
+
+<script>
+	import { LANGUAGE_KEY, THEME_KEY } from '../i18n/language';
+
+	const root = document.documentElement;
+
+	const save = (key: string, value: string) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {
+			// Storage unavailable (e.g. private mode) — the change still applies for this visit
+		}
+	};
+
+	// The React islands and the `.lang-en` / `.lang-es` text all follow `data-lang` on <html>
+	document.querySelectorAll('[data-toggle-language]').forEach((button) =>
+		button.addEventListener('click', () => {
+			const nextLang = root.dataset.lang === 'es' ? 'en' : 'es';
+			root.dataset.lang = nextLang;
+			root.lang = nextLang;
+			save(LANGUAGE_KEY, nextLang);
+		}),
+	);
+
+	document.querySelectorAll('[data-toggle-theme]').forEach((button) =>
+		button.addEventListener('click', () => {
+			const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+			root.classList.add('theme-transition');
+			root.dataset.theme = nextTheme;
+			window.setTimeout(() => root.classList.remove('theme-transition'), 300);
+			save(THEME_KEY, nextTheme);
+		}),
+	);
+
+	const menuButton = document.getElementById('menu-button');
+	const menu = document.getElementById('mobile-menu');
+
+	const setMenuOpen = (isOpen: boolean) => {
+		if (!menu || !menuButton) return;
+		menu.hidden = !isOpen;
+		menuButton.setAttribute('aria-expanded', String(isOpen));
+	};
+
+	menuButton?.addEventListener('click', () => setMenuOpen(Boolean(menu?.hidden)));
+	menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menu && !menu.hidden) {
+			setMenuOpen(false);
+			menuButton?.focus();
+		}
+	});
+
+	// Growing past the breakpoint with the menu open would leave it stuck open
+	window.matchMedia('(min-width: 62em)').addEventListener('change', (event) => {
+		if (event.matches) setMenuOpen(false);
+	});
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+	}
+
+	.topbar {
+		display: none;
+		background: var(--color-hero);
+		color: var(--color-hero-text);
+		font-size: 0.8125rem;
+	}
+
+	.topbar-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		min-height: 36px;
+	}
+
+	.topbar-tagline {
+		white-space: nowrap;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+	}
+
+	.topbar-contacts {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+	}
+
+	.topbar-contacts a,
+	.topbar-area {
+		display: inline-flex;
+		white-space: nowrap;
+		align-items: center;
+		gap: 6px;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.topbar-contacts a:hover {
+		color: #fff;
+		text-decoration: underline;
+	}
+
+	.navbar {
+		position: relative;
+		background: var(--color-surface);
+		box-shadow: var(--shadow-nav);
+	}
+
+	.nav-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: var(--header-height);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: var(--color-text);
+		text-decoration: none;
+		flex-shrink: 0;
+	}
+
+	.links {
+		display: none;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.link {
+		display: block;
+		padding: 8px 14px;
+		border-radius: 999px;
+		color: var(--color-text-muted);
+		font-weight: 500;
+		font-size: 0.9375rem;
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color 0.15s,
+			color 0.15s;
+	}
+
+	.link:hover {
+		color: var(--color-text);
+		background: var(--color-bg);
+	}
+
+	.active,
+	.active:hover {
+		color: var(--color-accent);
+		background: var(--color-accent-soft);
+	}
+
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.icon-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		min-width: 44px;
+		height: 44px;
+		padding: 0 10px;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--color-text);
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color 0.15s,
+			color 0.15s,
+			transform 0.12s;
+	}
+
+	.icon-button:hover,
+	.icon-button[aria-expanded='true'] {
+		background: var(--color-bg);
+		color: var(--color-accent);
+	}
+
+	.icon-button:active {
+		transform: scale(0.94);
+	}
+
+	.theme-button,
+	.menu-button {
+		padding: 0;
+		width: 44px;
+	}
+
+	.quote-button {
+		min-height: 44px;
+		padding: 8px 16px;
+	}
+
+	.icon-close,
+	.menu-button[aria-expanded='true'] .icon-open {
+		display: none;
+	}
+
+	.menu-button[aria-expanded='true'] .icon-close {
+		display: contents;
+	}
+
+	.icon-open,
+	.icon-sun,
+	.icon-moon {
+		display: contents;
+	}
+
+	/* :root raises specificity above `.mobile-theme > span`, which would otherwise show both labels */
+	:global(:root[data-theme='dark']) .icon-moon,
+	:global(:root[data-theme='light']) .icon-sun,
+	:global(:root[data-theme='dark']) .when-light,
+	:global(:root[data-theme='light']) .when-dark {
+		display: none;
+	}
+
+	.desktop-only {
+		display: none;
+	}
+
+	.mobile-menu {
+		border-top: 1px solid var(--color-border);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-nav);
+		animation: menu-in 180ms ease-out;
+	}
+
+	.mobile-menu[hidden] {
+		display: none;
+	}
+
+	.mobile-links {
+		margin: 0 auto;
+		padding-top: 8px;
+		padding-bottom: 16px;
+		list-style: none;
+	}
+
+	.mobile-link {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		min-height: 52px;
+		padding: 0 12px;
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--color-text);
+		font: inherit;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		text-align: left;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.mobile-link:hover {
+		background: var(--color-bg);
+	}
+
+	.mobile-link.active {
+		color: var(--color-accent);
+		background: var(--color-accent-soft);
+	}
+
+	.mobile-theme {
+		margin-top: 8px;
+		border-top: 1px solid var(--color-border);
+		border-radius: 0;
+		color: var(--color-text-muted);
+		font-weight: 500;
+	}
+
+	.mobile-theme > span {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	@keyframes menu-in {
+		from {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (max-width: 359px) {
+		.lang-button :global(svg) {
+			display: none;
+		}
+
+		.quote-button {
+			padding: 8px 12px;
+		}
+	}
+
+	@media (min-width: 48em) {
+		.topbar {
+			display: block;
+		}
+
+		.mobile-only {
+			display: none;
+		}
+	}
+
+	/* Tablets: the full tagline and phone fill the bar, so the area moves to the footer only */
+	@media (max-width: 61.99em) {
+		.topbar-area {
+			display: none;
+		}
+	}
+
+	@media (min-width: 62em) {
+		.links {
+			display: flex;
+		}
+
+		.desktop-only {
+			display: inline-flex;
+		}
+
+		.menu-button {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mobile-menu {
+			animation: none;
+		}
+
+		.icon-button:active {
+			transform: none;
+		}
+	}
+</style>

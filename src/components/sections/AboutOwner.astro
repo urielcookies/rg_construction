@@ -1,0 +1,147 @@
+---
+import { business, experienceLabel, licenseLabel } from '../../content/business';
+import { ownerPhoto } from '../../content/photos';
+import { icons } from '../../lib/icons';
+import { withBase } from '../../lib/url';
+import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
+import Placeholder from '../Placeholder.astro';
+import T from '../T.astro';
+
+interface Props {
+	/** The About page shows the full text; the home page shows a preview with a link */
+	full?: boolean;
+}
+
+const { full = false } = Astro.props;
+
+const license = licenseLabel();
+const experience = experienceLabel();
+
+const checklist = [
+	...(experience ? [experience] : []),
+	{ en: 'Family-owned', es: 'Empresa familiar' },
+	{ en: 'Written estimate with price and scope', es: 'Cotización por escrito con precio y alcance' },
+	{ en: 'Patch jobs and full exteriors', es: 'Reparaciones y exteriores completos' },
+	{ en: 'Commercial and residential', es: 'Comercial y residencial' },
+	...(license ? [license] : []),
+];
+---
+
+<section class="section section-alt">
+	<div class="container about">
+		<div class="photo reveal">
+			<PhotoSlot
+				photo={ownerPhoto}
+				alt={`${business.owner}, owner of ${business.name}`}
+				want={{ en: 'Rosario or the crew', es: 'Rosario o el equipo' }}
+				ratio="4 / 3"
+				sizes="(min-width: 62em) 480px, 100vw"
+			/>
+		</div>
+
+		<div class="copy reveal">
+			<span class="eyebrow"><T en="About us" es="Quiénes somos" /></span>
+			<h2 class="section-title"><T en="A family business" es="Una empresa familiar" /></h2>
+			<!-- DRAFT copy: replace with Rosario's own story -->
+			<p>
+				<T
+					en={`${business.name} is a family business run by ${business.owner}, doing stucco, EIFS, masonry, plaster, concrete and stone work for homeowners, businesses and general contractors in the Rio Rancho and Albuquerque area.`}
+					es={`${business.name} es una empresa familiar dirigida por ${business.owner}, que hace trabajos de estuco, EIFS, mampostería, yeso, concreto y piedra para dueños de casa, negocios y contratistas en el área de Rio Rancho y Albuquerque.`}
+				/>
+			</p>
+			{
+				full && (
+					<p>
+						<T
+							en="Before we give you a price, we explain what we see and what we recommend, in plain language."
+							es="Antes de darle un precio, le explicamos lo que vemos y lo que recomendamos, con palabras claras."
+						/>
+					</p>
+				)
+			}
+			<ul class="checklist">
+				{
+					checklist.map((item) => (
+						<li>
+							<span class="check">
+								<Icon d={icons.check} size={14} />
+							</span>
+							<span class="item-label">
+								<T en={item.en} es={item.es} />
+								{'numberPending' in item && item.numberPending && <Placeholder en="license #" es="n.º de licencia" />}
+							</span>
+						</li>
+					))
+				}
+			</ul>
+			{
+				!full && (
+					<a href={withBase('/about')} class="button button-outline">
+						<T en="More about us" es="Más sobre nosotros" />
+					</a>
+				)
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.about {
+		display: grid;
+		gap: 32px;
+		align-items: center;
+	}
+
+	.photo {
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.copy p {
+		margin: 0 0 16px;
+		color: var(--color-text-muted);
+		font-size: 1.0625rem;
+	}
+
+	.checklist {
+		display: grid;
+		gap: 10px;
+		margin: 8px 0 28px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.checklist li {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-weight: 500;
+	}
+
+	.item-label {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+	}
+
+	.check {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 24px;
+		height: 24px;
+		border-radius: 999px;
+		background: var(--color-button);
+		color: var(--color-on-button);
+	}
+
+	@media (min-width: 62em) {
+		.about {
+			grid-template-columns: 1fr 1fr;
+			gap: 64px;
+		}
+	}
+</style>
