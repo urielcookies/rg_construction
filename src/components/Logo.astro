@@ -70,6 +70,18 @@ const { compact = false, size = 'md' } = Astro.props;
 	}
 
 	@media (max-width: 459px) {
+		/* Sized to "RG" so the roof and rule sit centered over it, instead of keeping the full logo's width */
+		.compact {
+			width: 48px;
+		}
+
+		.compact .wordmark {
+			font-size: 1.25rem;
+			text-align: center;
+			/* letter-spacing adds space after the last letter too; matching it on the left keeps "RG" centered */
+			padding-left: 0.06em;
+		}
+
 		.compact .full {
 			display: none;
 		}
