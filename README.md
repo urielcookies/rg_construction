@@ -35,14 +35,11 @@ All commands are run from the root of the project:
 
 ## Setup
 
-- Copy `.env.example` to `.env` and set `PUBLIC_QUOTE_API_URL` (EversCodeAPI) so the quote form can send.
+- The quote form sends to the production EversCodeAPI by default. To test against a local API, copy `.env.example` to `.env` and set `PUBLIC_QUOTE_API_URL`.
 - Business facts live in `src/content/business.ts`; `null` values show a yellow placeholder until filled in.
 - Photos: put files in `src/assets/` and set them in `src/content/photos.ts` (page photos) or `src/content/projects.ts` (gallery).
 - Colors: `src/styles/brand.ts` switches between `navy-gold` and `terracotta`.
 
 ## Deploy
 
-Pushing to `main` deploys to GitHub Pages. Repo variables (Settings → Secrets and variables → Actions → Variables):
-
-- `SITE_URL`: the site's address, e.g. `https://rgconstruction.everscode.com`
-- `PUBLIC_QUOTE_API_URL`: `https://api.everscode.com`
+Pushing to `main` deploys to GitHub Pages at https://rgconstruction.everscode.com (set in `astro.config.mjs` and the repo's Pages settings). No repo variables needed.

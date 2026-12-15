@@ -11,7 +11,8 @@ import IslandProvider from './IslandProvider';
 
 type Status = 'idle' | 'sending' | QuoteResult;
 
-const API_URL = import.meta.env.PUBLIC_QUOTE_API_URL ?? '';
+// Production EversCodeAPI; a local .env can point it somewhere else for testing
+const API_URL = import.meta.env.PUBLIC_QUOTE_API_URL ?? 'https://everscodeapi-production.up.railway.app';
 const PHONE = business.phone ? formatPhone(business.phone) : '';
 
 const QuoteFormInner = () => {
